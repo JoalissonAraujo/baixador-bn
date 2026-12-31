@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Instalar Baixador - Biblioteca Nacional</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      max-width: 540px;
+      margin: 60px auto;
+      padding: 0 20px;
+      text-align: center;
+      color: #1f2937;
+      line-height: 1.5;
+    }
+    .botao {
+      display: inline-block;
+      background: #2563eb;
+      color: #fff;
+      text-decoration: none;
+      padding: 16px 28px;
+      border-radius: 8px;
+      font-size: 17px;
+      font-weight: bold;
+      margin: 24px 0;
+      cursor: grab;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.35);
+    }
+    .botao:active {
+      cursor: grabbing;
+    }
+    .dica {
+      background: #f1f5f9;
+      padding: 18px;
+      border-radius: 8px;
+      font-size: 14px;
+      text-align: left;
+    }
+  </style>
+</head>
+<body>
+  <h2>Baixador de Jornais — Biblioteca Nacional</h2>
+  <p>Para instalar em 2 segundos, <strong>arraste o botão azul abaixo</strong> para a sua Barra de Favoritos (lá em cima no navegador):</p>
+
+  <a class="botao" id="bookmarklet" href="#">📥 Baixar Jornal em PDF</a>
+
+  <div class="dica">
+    <strong>Como usar depois:</strong>
+    <ol>
+      <li>Abra a página do jornal histórico na Biblioteca Nacional.</li>
+      <li>Clique no botão <strong>📥 Baixar Jornal em PDF</strong> lá nos seus favoritos.</li>
+      <li>Digite quantas páginas deseja baixar e aguarde o PDF salvar sozinho.</li>
+    </ol>
+    <small>Não está vendo a barra de favoritos? Aperte <b>Ctrl + Shift + B</b>.</small>
+  </div>
+
+  <script>
+    // Monta o link do Bookmarklet automaticamente com o mesmo endereço da página
+    const baseUrl = window.location.href.replace(/index\.html$/, '').replace(/\/$/, '');
+    const code = `(function(){var s=document.createElement('script');s.src='${baseUrl}/script.js?v='+Date.now();document.head.appendChild(s);})();`;
+    document.getElementById('bookmarklet').href = 'javascript:' + encodeURIComponent(code);
+  </script>
+</body>
+</html>
